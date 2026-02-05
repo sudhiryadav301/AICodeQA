@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local LLM Testcase Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>⚡ Local Test Gen</h1>
+        <p>Powered by Ollama & Llama 3.2</p>
+      </header>
+
+      <main>
+        <div id="chat-container">
+          <div class="messages" id="messages">
+            <!-- Messages will appear here -->
+            <div class="message system">
+              Hello! I'm your Testcase Generator. Describe the feature you want to test.
+            </div>
+          </div>
+          
+          <div class="input-area">
+            <textarea id="user-input" placeholder="E.g., Login functionality for a banking app..."></textarea>
+            <button id="send-btn">
+              <span>Generate</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="results-container" class="hidden">
+           <div class="results-header">
+             <h2>Generated Testcases</h2>
+             <button id="copy-btn">Copy JSON</button>
+             <button id="close-results">Close</button>
+           </div>
+           <div id="results-content">
+             <!-- Rendered testcases or JSON will appear here -->
+             <div class="loading-spinner hidden">
+                <div class="spinner"></div>
+                <p>Thinking...</p>
+             </div>
+           </div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
